@@ -127,7 +127,8 @@ ENABLE_VENDOR_RIL_SERVICE := true
 VENDOR_SECURITY_PATCH := 2026-02-05
 
 # SELinux
-include device/aetheria/sepolicy/libperfmgr/sepolicy.mk
+# TODO(AetheriaOS): re-enable once device/aetheria repo exists
+# include device/aetheria/sepolicy/libperfmgr/sepolicy.mk
 include device/qcom/sepolicy-legacy-um/SEPolicy.mk
 BOARD_VENDOR_SEPOLICY_DIRS += $(PLATFORM_PATH)/sepolicy/vendor
 PRODUCT_PRIVATE_SEPOLICY_DIRS += $(PLATFORM_PATH)/sepolicy/private
