@@ -18,6 +18,7 @@ PLATFORM_PATH := device/xiaomi/msm8998-common
 
 # Architecture
 TARGET_ARCH := arm64
+KERNEL_ARCH := arm64
 TARGET_ARCH_VARIANT := armv8-a
 TARGET_CPU_ABI := arm64-v8a
 TARGET_CPU_ABI2 :=
@@ -39,8 +40,9 @@ TARGET_NO_BOOTLOADER := true
 BOARD_KERNEL_BASE := 0x00000000
 BOARD_KERNEL_IMAGE_NAME := Image.gz-dtb
 BOARD_KERNEL_PAGESIZE := 4096
-TARGET_KERNEL_CONFIG := vendor/xiaomi/mi8998_defconfig
+TARGET_KERNEL_CONFIG += vendor/xiaomi/mi8998_defconfig
 TARGET_KERNEL_SOURCE := kernel/xiaomi/msm8998
+
 
 BOARD_KERNEL_CMDLINE := androidboot.console=ttyMSM0 androidboot.hardware=qcom
 BOARD_KERNEL_CMDLINE += androidboot.boot_devices=soc/1da4000.ufshc
@@ -159,3 +161,11 @@ WPA_SUPPLICANT_VERSION := VER_0_8_X
 
 # Inherit from proprietary files
 include vendor/xiaomi/msm8998-common/BoardConfigVendor.mk
+KERNEL_BUILD_OUT_PREFIX ?=
+TARGET_KERNEL_PLATFORM_TARGET ?=
+
+
+# Kernel clang toolchain
+TARGET_KERNEL_CLANG_VERSION := r416183b
+TARGET_KERNEL_CLANG_PATH := /home/n1709/AetheriaOS/prebuilts/clang/kernel/linux-x86/clang-r416183b
+TARGET_KERNEL_CROSS_COMPILE_PREFIX := aarch64-linux-androidkernel-
